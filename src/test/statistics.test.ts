@@ -6,6 +6,7 @@ import {
   lnGamma,
   gamma,
   binomial,
+  chiSquareCdf,
 } from '@/lib/compute/statistics';
 
 describe('normalCdf', () => {
@@ -150,5 +151,34 @@ describe('binomial', () => {
   it('returns 0 for invalid k', () => {
     expect(binomial(5, -1)).toBe(0);
     expect(binomial(5, 6)).toBe(0);
+  });
+});
+
+describe('chiSquareCdf', () => {
+  it('returns 0 for negative x', () => {
+    expect(chiSquareCdf(-1, 3)).toBe(0);
+  });
+
+  it('returns 0 for x = 0', () => {
+    expect(chiSquareCdf(0, 1)).toBeCloseTo(0, 5);
+  });
+
+  // The standard 0.95 chi-square critical values must map back to 0.95
+  it('returns 0.95 at the df=1 critical value (3.841)', () => {
+    expect(chiSquareCdf(3.841, 1)).toBeCloseTo(0.95, 3);
+  });
+
+  it('returns 0.95 at the df=3 critical value (7.815)', () => {
+    expect(chiSquareCdf(7.815, 3)).toBeCloseTo(0.95, 3);
+  });
+
+  it('returns 0.95 at the df=5 critical value (11.07)', () => {
+    expect(chiSquareCdf(11.07, 5)).toBeCloseTo(0.95, 3);
+  });
+
+  // For df = 2 the CDF has the closed form 1 - exp(-x/2)
+  it('matches the closed form 1 - exp(-x/2) for df = 2', () => {
+    expect(chiSquareCdf(2, 2)).toBeCloseTo(1 - Math.exp(-1), 4);
+    expect(chiSquareCdf(5, 2)).toBeCloseTo(1 - Math.exp(-2.5), 4);
   });
 });

@@ -241,7 +241,7 @@ export function lowerIncompleteGamma(a: number, x: number): number {
       sum += term;
       if (Math.abs(term) < epsilon * Math.abs(sum)) break;
     }
-    return Math.exp(-x + a * Math.log(x) - lnGamma(a)) * sum;
+    return Math.exp(-x + a * Math.log(x)) * sum;
   } else {
     // Continued fraction representation
     return gamma(a) - upperIncompleteGamma(a, x);
@@ -273,7 +273,7 @@ function upperIncompleteGamma(a: number, x: number): number {
     if (Math.abs(del - 1) < epsilon) break;
   }
 
-  return Math.exp(-x + a * Math.log(x) - lnGamma(a)) * h;
+  return Math.exp(-x + a * Math.log(x)) * h;
 }
 
 /**
